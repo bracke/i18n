@@ -52,7 +52,7 @@ procedure Generate_CLDR_Display_Data is
       if not Ada.Directories.Exists (Path) then
          return "";
       end if;
-      Open (F, In_File, Path);
+      Open (F, In_File, Path, Form => "shared=no");
       Len := Natural (Ada.Directories.Size (Path));
       declare
          SE     : Stream_Element_Array (1 .. Stream_Element_Offset (Len));
@@ -500,7 +500,7 @@ begin
          else "../share/i18n/display-names.i18ndata");
    begin
       Ada.Directories.Create_Path (Ada.Directories.Containing_Directory (Out_Path));
-      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Out_Path);
+      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Out_Path, Form => "shared=no");
       Ada.Text_IO.Put_Line (Output, "I18NDATA|1|" & CLDR_Version);
 
       Collect_Display (Localenames, "languages.json", "languages");

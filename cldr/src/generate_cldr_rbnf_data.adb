@@ -58,7 +58,7 @@ procedure Generate_CLDR_RBNF_Data is
    begin
       Rec_Sort.Sort (Rulesets);
       Ada.Directories.Create_Path (Ada.Directories.Containing_Directory (Path));
-      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Path);
+      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Path, Form => "shared=no");
       Ada.Text_IO.Put_Line (Output, "I18NDATA|1|" & CLDR_Version);
       Ada.Text_IO.Put_Line (Output, "@ruleset|" & Rulesets.Length'Image);
       for R of Rulesets loop

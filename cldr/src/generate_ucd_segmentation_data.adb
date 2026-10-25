@@ -84,7 +84,7 @@ procedure Generate_UCD_Segmentation_Data is
       Range_Lo  : Natural := 0;
       In_Range  : Boolean := False;
    begin
-      Open (F, In_File, UCD & "UnicodeData.txt");
+      Open (F, In_File, UCD & "UnicodeData.txt", Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -174,7 +174,7 @@ procedure Generate_UCD_Segmentation_Data is
    procedure Load (Name : String; V : in out Rng_Vectors.Vector) is
       F : File_Type;
    begin
-      Open (F, In_File, UCD & Name);
+      Open (F, In_File, UCD & Name, Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -283,7 +283,7 @@ begin
    Load_GC   (V_GC);
    Build_ExtCn (V_ExtCn);
 
-   Create (Out_F, Out_File, Out_Path);
+   Create (Out_F, Out_File, Out_Path, Form => "shared=no");
    Put_Line (Out_F, "I18NDATA|1|17.0.0");
    Put_Line (Out_F, "@seg|9");
    --  Sorted record keys: eaw < extcn < extpict < gc < gcb < incb < line

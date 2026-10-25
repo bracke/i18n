@@ -64,7 +64,7 @@ procedure Generate_UCD_Uprops_Data is
       F   : File_Type;
       Out_S : Unbounded_String;
    begin
-      Open (F, In_File, UCD & Name);
+      Open (F, In_File, UCD & Name, Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -104,7 +104,7 @@ procedure Generate_UCD_Uprops_Data is
       F   : File_Type;
       Out_S : Unbounded_String;
    begin
-      Open (F, In_File, UCD & Name);
+      Open (F, In_File, UCD & Name, Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -149,7 +149,7 @@ procedure Generate_UCD_Uprops_Data is
          Append (Buf, CPs & ":" & H6 (Hex (Mapped)));
       end Add;
    begin
-      Open (F, In_File, UCD & "UnicodeData.txt");
+      Open (F, In_File, UCD & "UnicodeData.txt", Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -200,7 +200,7 @@ procedure Generate_UCD_Uprops_Data is
          return To_String (R);
       end Seq;
    begin
-      Open (F, In_File, UCD & "SpecialCasing.txt");
+      Open (F, In_File, UCD & "SpecialCasing.txt", Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Raw  : constant String := Get_Line (F);
@@ -241,7 +241,7 @@ procedure Generate_UCD_Uprops_Data is
       F : File_Type;
       Out_S : Unbounded_String;
    begin
-      Open (F, In_File, UCD & "PropertyValueAliases.txt");
+      Open (F, In_File, UCD & "PropertyValueAliases.txt", Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -270,7 +270,7 @@ procedure Generate_UCD_Uprops_Data is
 begin
    Load_Simple_Case;
    Load_Special_Case;
-   Create (Out_F, Out_File, Out_Path);
+   Create (Out_F, Out_File, Out_Path, Form => "shared=no");
    Put_Line (Out_F, "I18NDATA|1|16.0.0");
    --  Records within a section must be in sorted key order for the loader's
    --  bisection: Cased < Lowercase < Uppercase < gc < script < scriptalias.

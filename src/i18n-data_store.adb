@@ -134,7 +134,7 @@ package body I18N.Data_Store is
       F   : File_Type;
       Len : Natural;
    begin
-      Open (F, In_File, Path);
+      Open (F, In_File, Path, Form => "shared=no");
       Len := Natural (Ada.Directories.Size (Path));
       declare
          Result : constant String_Access := new String (1 .. Len);

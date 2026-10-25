@@ -62,7 +62,7 @@ procedure Download_TZDB is
       F    : File_Type;
       Size : Ada.Streams.Stream_Element_Count;
    begin
-      Open (F, In_File, Path);
+      Open (F, In_File, Path, Form => "shared=no");
       Size := Ada.Streams.Stream_Element_Count (Ada.Streams.Stream_IO.Size (F));
       declare
          SEA  : Ada.Streams.Stream_Element_Array (1 .. Size);
@@ -82,7 +82,7 @@ procedure Download_TZDB is
       use Ada.Streams.Stream_IO;
       F : File_Type;
    begin
-      Create (F, Out_File, Path);
+      Create (F, Out_File, Path, Form => "shared=no");
       String'Write (Stream (F), Content);
       Close (F);
    end Write_String;

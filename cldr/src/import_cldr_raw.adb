@@ -391,8 +391,8 @@ procedure Import_CLDR_Raw is
       Right      : Ada.Streams.Stream_IO.File_Type;
       Chunk_Size : constant Stream_Element_Offset := 8192;
    begin
-      Ada.Streams.Stream_IO.Open (Left, Ada.Streams.Stream_IO.In_File, Left_Path);
-      Ada.Streams.Stream_IO.Open (Right, Ada.Streams.Stream_IO.In_File, Right_Path);
+      Ada.Streams.Stream_IO.Open (Left, Ada.Streams.Stream_IO.In_File, Left_Path, Form => "shared=no");
+      Ada.Streams.Stream_IO.Open (Right, Ada.Streams.Stream_IO.In_File, Right_Path, Form => "shared=no");
 
       if Natural (Ada.Streams.Stream_IO.Size (Left))
         /= Natural (Ada.Streams.Stream_IO.Size (Right))
@@ -1046,10 +1046,10 @@ procedure Import_CLDR_Raw is
       Input       : Ada.Text_IO.File_Type;
       Line_Number : Positive := 1;
    begin
-      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Generated_Path);
+      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Generated_Path, Form => "shared=no");
       Emit_Header;
 
-      Ada.Text_IO.Open (Input, Ada.Text_IO.In_File, Source_Path);
+      Ada.Text_IO.Open (Input, Ada.Text_IO.In_File, Source_Path, Form => "shared=no");
       while not Ada.Text_IO.End_Of_File (Input) loop
          declare
             Line : constant String := Ada.Text_IO.Get_Line (Input);

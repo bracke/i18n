@@ -1890,7 +1890,7 @@ procedure Generate_CLDR_Data is
       Input : Ada.Text_IO.File_Type;
       Line_Number : Positive := 1;
    begin
-      Ada.Text_IO.Open (Input, Ada.Text_IO.In_File, Source_Path);
+      Ada.Text_IO.Open (Input, Ada.Text_IO.In_File, Source_Path, Form => "shared=no");
       while not Ada.Text_IO.End_Of_File (Input) loop
          declare
             Line : constant String := Ada.Text_IO.Get_Line (Input);
@@ -2602,7 +2602,7 @@ procedure Generate_CLDR_Data is
       File       : Ada.Streams.Stream_IO.File_Type;
       Chunk_Size : constant Stream_Element_Offset := 8192;
    begin
-      Ada.Streams.Stream_IO.Open (File, Ada.Streams.Stream_IO.In_File, Path);
+      Ada.Streams.Stream_IO.Open (File, Ada.Streams.Stream_IO.In_File, Path, Form => "shared=no");
 
       if Natural (Ada.Streams.Stream_IO.Size (File)) /= Content'Length then
          Ada.Streams.Stream_IO.Close (File);
@@ -2644,8 +2644,8 @@ procedure Generate_CLDR_Data is
       Right      : Ada.Streams.Stream_IO.File_Type;
       Chunk_Size : constant Stream_Element_Offset := 8192;
    begin
-      Ada.Streams.Stream_IO.Open (Left, Ada.Streams.Stream_IO.In_File, Left_Path);
-      Ada.Streams.Stream_IO.Open (Right, Ada.Streams.Stream_IO.In_File, Right_Path);
+      Ada.Streams.Stream_IO.Open (Left, Ada.Streams.Stream_IO.In_File, Left_Path, Form => "shared=no");
+      Ada.Streams.Stream_IO.Open (Right, Ada.Streams.Stream_IO.In_File, Right_Path, Form => "shared=no");
 
       if Natural (Ada.Streams.Stream_IO.Size (Left))
         /= Natural (Ada.Streams.Stream_IO.Size (Right))
@@ -3252,7 +3252,7 @@ procedure Generate_CLDR_Data is
       end Emit_Number_Spellout_Words;
 
    begin
-      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Generated_Path);
+      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Generated_Path, Form => "shared=no");
       Current_File := Output'Unchecked_Access;
       Emit_Static_Prelude;
       Emit_Date_Time_Field_Separator;
@@ -3295,7 +3295,7 @@ procedure Generate_CLDR_Data is
       Sort (Format_Entries (1 .. Format_Count));
 
       Ada.Directories.Create_Path (Ada.Directories.Containing_Directory (Path));
-      Ada.Text_IO.Create (Out_F, Ada.Text_IO.Out_File, Path);
+      Ada.Text_IO.Create (Out_F, Ada.Text_IO.Out_File, Path, Form => "shared=no");
       Ada.Text_IO.Put_Line (Out_F, "I18NDATA|1|" & CLDR_Version);
 
       while I <= Format_Count loop
@@ -3359,7 +3359,7 @@ procedure Generate_CLDR_Data is
       end loop;
 
       Ada.Directories.Create_Path (Ada.Directories.Containing_Directory (Path));
-      Ada.Text_IO.Create (Out_F, Ada.Text_IO.Out_File, Path);
+      Ada.Text_IO.Create (Out_F, Ada.Text_IO.Out_File, Path, Form => "shared=no");
       Ada.Text_IO.Put_Line (Out_F, "I18NDATA|1|" & CLDR_Version);
       Ada.Text_IO.Put_Line (Out_F, "@zone|" & Trim (Natural'Image (TZDB_Zone_Count)));
       for Zone_Index of Order loop
@@ -3456,7 +3456,7 @@ procedure Generate_CLDR_Data is
                J := J + 1;
             end loop;
             Ada.Text_IO.Create
-              (Out_F, Ada.Text_IO.Out_File, Dir & "/" & Locale & ".i18ndata");
+              (Out_F, Ada.Text_IO.Out_File, Dir & "/" & Locale & ".i18ndata", Form => "shared=no");
             Ada.Text_IO.Put_Line (Out_F, "I18NDATA|1|" & CLDR_Version);
             Ada.Text_IO.Put_Line
               (Out_F, "@" & Section & "|" & Trim (Natural'Image (J - I)));

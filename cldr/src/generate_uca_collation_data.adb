@@ -108,7 +108,7 @@ begin
    declare
       F : File_Type;
    begin
-      Open (F, In_File, Allkeys);
+      Open (F, In_File, Allkeys, Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -185,7 +185,7 @@ begin
    declare
       F : File_Type;
    begin
-      Open (F, In_File, Proplist);
+      Open (F, In_File, Proplist, Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -231,7 +231,7 @@ begin
          Append (Cstart_S, H6 (CP));
       end loop;
 
-      Create (Out_F, Out_File, Out_Path);
+      Create (Out_F, Out_File, Out_Path, Form => "shared=no");
       Put_Line (Out_F, "I18NDATA|1|" & To_String (Version));
       Put_Line (Out_F, "@ce|" & Trim (Integer'Image (Integer (CE.Length)), Both));
       for R of CE loop

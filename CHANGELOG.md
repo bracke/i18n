@@ -210,6 +210,10 @@ commit is what a consumer's release records.
 
 ### Fixed
 
+- A file another task of the program has open is read and written all the same: GNAT's default
+  open form refuses a file the program already has open (`Use_Error: reopening shared file`);
+  every Open and Create of a file now says `shared=no`.
+
 - A numbering system named in the tag (`-u-nu-latn`, `-u-nu-arab`) writes its
   own separators and plus, minus and percent signs, as ICU: ar-u-nu-latn
   "‎-1,234,567.5" and "25‎%‎", en-u-nu-arab Arabic's ٬ and ٫ (from a locale

@@ -92,7 +92,7 @@ procedure Generate_UCD_Normalization_Data is
    procedure Read_Unicode_Data is
       F : Ada.Text_IO.File_Type;
    begin
-      Ada.Text_IO.Open (F, Ada.Text_IO.In_File, UCD & "/UnicodeData.txt");
+      Ada.Text_IO.Open (F, Ada.Text_IO.In_File, UCD & "/UnicodeData.txt", Form => "shared=no");
       while not Ada.Text_IO.End_Of_File (F) loop
          declare
             Line : constant String := Ada.Text_IO.Get_Line (F);
@@ -176,7 +176,7 @@ procedure Generate_UCD_Normalization_Data is
       F : Ada.Text_IO.File_Type;
    begin
       Ada.Text_IO.Open
-        (F, Ada.Text_IO.In_File, UCD & "/DerivedNormalizationProps.txt");
+        (F, Ada.Text_IO.In_File, UCD & "/DerivedNormalizationProps.txt", Form => "shared=no");
       while not Ada.Text_IO.End_Of_File (F) loop
          declare
             Line : constant String := Ada.Text_IO.Get_Line (F);
@@ -389,7 +389,7 @@ begin
    begin
       Ada.Directories.Create_Path
         (Ada.Directories.Containing_Directory (Out_Path));
-      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Out_Path);
+      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Out_Path, Form => "shared=no");
       Ada.Text_IO.Put_Line (Output, "I18NDATA|1|" & CLDR_Version);
       Ada.Text_IO.Put_Line (Output, "@table|4");
       --  Records must be emitted in sorted key order for the loader bisection.

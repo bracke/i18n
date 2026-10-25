@@ -21,7 +21,7 @@ procedure Generate_CLDR_Transform_Data is
       F   : File_Type;
       Buf : Unbounded_String;
    begin
-      Open (F, In_File, Path);
+      Open (F, In_File, Path, Form => "shared=no");
       while not End_Of_File (F) loop
          Append (Buf, Get_Line (F));
          Append (Buf, ASCII.LF);
@@ -252,7 +252,7 @@ begin
             declare
                Out_F : File_Type;
             begin
-               Create (Out_F, Out_File, Out_Dir & "/" & Base & ".i18ndata");
+               Create (Out_F, Out_File, Out_Dir & "/" & Base & ".i18ndata", Form => "shared=no");
                Put_Line (Out_F, "I18NDATA|1|16.0.0");
                Put_Line (Out_F, "@meta|1");
                Put_Line (Out_F, "rules" & HT & Rules);
@@ -280,7 +280,7 @@ begin
    declare
       Out_F : File_Type;
    begin
-      Create (Out_F, Out_File, Out_Dir & "/_index.i18ndata");
+      Create (Out_F, Out_File, Out_Dir & "/_index.i18ndata", Form => "shared=no");
       Put_Line (Out_F, "I18NDATA|1|16.0.0");
       Put_Line (Out_F, "@meta|1");
       Put_Line (Out_F, "map" & HT & To_String (Idx_Map));

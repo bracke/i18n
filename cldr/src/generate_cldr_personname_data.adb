@@ -56,7 +56,7 @@ procedure Generate_CLDR_Personname_Data is
       Rec_Sort.Sort (Patterns);
       Rec_Sort.Sort (Config);
       Ada.Directories.Create_Path (Ada.Directories.Containing_Directory (Path));
-      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Path);
+      Ada.Text_IO.Create (Output, Ada.Text_IO.Out_File, Path, Form => "shared=no");
       Ada.Text_IO.Put_Line (Output, "I18NDATA|1|" & CLDR_Version);
       Ada.Text_IO.Put_Line (Output, "@pattern|" & Patterns.Length'Image);
       for R of Patterns loop

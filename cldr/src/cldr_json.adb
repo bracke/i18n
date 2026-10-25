@@ -17,7 +17,7 @@ package body Cldr_Json is
       if not Ada.Directories.Exists (Path) then
          return "";
       end if;
-      Open (F, In_File, Path);
+      Open (F, In_File, Path, Form => "shared=no");
       Len := Natural (Ada.Directories.Size (Path));
       declare
          Buf    : Stream_Element_Array (1 .. 65536);

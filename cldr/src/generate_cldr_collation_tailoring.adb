@@ -75,7 +75,7 @@ procedure Generate_CLDR_Collation_Tailoring is
    procedure Load_Root is
       F : File_Type;
    begin
-      Open (F, In_File, Allkeys);
+      Open (F, In_File, Allkeys, Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -151,7 +151,7 @@ procedure Generate_CLDR_Collation_Tailoring is
    procedure Load_Decomp is
       F : File_Type;
    begin
-      Open (F, In_File, "upstream/ucd/UnicodeData.txt");
+      Open (F, In_File, "upstream/ucd/UnicodeData.txt", Form => "shared=no");
       while not End_Of_File (F) loop
          declare
             Line : constant String := Get_Line (F);
@@ -459,7 +459,7 @@ procedure Generate_CLDR_Collation_Tailoring is
       F   : File_Type;
       Buf : Unbounded_String;
    begin
-      Open (F, In_File, Path);
+      Open (F, In_File, Path, Form => "shared=no");
       while not End_Of_File (F) loop
          Append (Buf, Get_Line (F));
          Append (Buf, ASCII.LF);
@@ -522,7 +522,7 @@ begin
                   declare
                      Out_F : File_Type;
                   begin
-                     Create (Out_F, Out_File, Out_Dir & "/" & Loc & ".i18ndata");
+                     Create (Out_F, Out_File, Out_Dir & "/" & Loc & ".i18ndata", Form => "shared=no");
                      Put_Line (Out_F, "I18NDATA|1|16.0.0");
                      Put_Line (Out_F, "@meta|1");
                      Put_Line (Out_F, "tab" & ASCII.HT & Shard);
