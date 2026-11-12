@@ -9,7 +9,8 @@ package I18N.Normalization is
 
    type Form is (NFC, NFD, NFKC, NFKD);
 
-   --  Normalize UTF-8 Text to the given form.
+   --  Normalize UTF-8 Text to the given form. Text that is not well-formed
+   --  UTF-8 has no normal form and is returned unchanged.
    function Normalize (Text : String; To : Form) return String;
 
    --  True when Text is already in the given normal form.

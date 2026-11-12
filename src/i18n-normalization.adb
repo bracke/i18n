@@ -218,6 +218,49 @@ package body I18N.Normalization is
    --  UTF-8 codec
    --  ------------------------------------------------------------------
 
+   --  Whether Text is well-formed UTF-8 (The Unicode Standard, table 3-7):
+   --  no stray continuation byte, no overlong form, no surrogate, nothing
+   --  past U+10FFFF, no sequence cut short. Decode reads only such text.
+   function Well_Formed (Text : String) return Boolean is
+      I : Natural := Text'First;
+
+      function Byte (At_Index : Positive) return Natural is (Character'Pos (Text (At_Index)));
+
+      --  Whether the N bytes after I are continuation bytes, the first of
+      --  them in First .. Last.
+      function Continued (N : Positive; First, Last : Natural) return Boolean is
+        (I + N <= Text'Last
+         and then Byte (I + 1) in First .. Last
+         and then (for all K in 2 .. N => Byte (I + K) in 16#80# .. 16#BF#));
+   begin
+      while I <= Text'Last loop
+         declare
+            B : constant Natural := Byte (I);
+            N : Natural;
+         begin
+            if B < 16#80# then
+               N := 0;
+            elsif B in 16#C2# .. 16#DF# and then Continued (1, 16#80#, 16#BF#) then
+               N := 1;
+            elsif (B = 16#E0# and then Continued (2, 16#A0#, 16#BF#))
+              or else (B in 16#E1# .. 16#EC# | 16#EE# .. 16#EF# and then Continued (2, 16#80#, 16#BF#))
+              or else (B = 16#ED# and then Continued (2, 16#80#, 16#9F#))
+            then
+               N := 2;
+            elsif (B = 16#F0# and then Continued (3, 16#90#, 16#BF#))
+              or else (B in 16#F1# .. 16#F3# and then Continued (3, 16#80#, 16#BF#))
+              or else (B = 16#F4# and then Continued (3, 16#80#, 16#8F#))
+            then
+               N := 3;
+            else
+               return False;
+            end if;
+            I := I + N + 1;
+         end;
+      end loop;
+      return True;
+   end Well_Formed;
+
    procedure Decode (Text : String; Into : out CP_Vectors.Vector) is
       I : Natural := Text'First;
    begin
@@ -422,7 +465,7 @@ package body I18N.Normalization is
       Composing     : constant Boolean := To in NFC | NFKC;
    begin
       Ensure_Loaded;
-      if not Have_Data then
+      if not Have_Data or else not Well_Formed (Text) then
          return Text;
       end if;
 

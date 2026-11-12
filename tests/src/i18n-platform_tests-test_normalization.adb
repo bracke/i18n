@@ -38,6 +38,11 @@ is
      Ch (16#E1#) & Ch (16#84#) & Ch (16#80#)     --  U+1100
      & Ch (16#E1#) & Ch (16#85#) & Ch (16#A1#);  --  U+1161
 
+   procedure Check_Unchanged (Bad : String) is
+   begin
+      Assert (Normalize (Bad, NFC) = Bad, "Normalize leaves text that is not UTF-8 alone");
+   end Check_Unchanged;
+
    Dir  : constant String := Ada.Directories.Current_Directory & "/obj";
    Path : constant String := Dir & "/normalization.i18ndata";
    File : Ada.Streams.Stream_IO.File_Type;
@@ -75,6 +80,12 @@ begin
    --  Hangul (algorithmic).
    Assert (Normalize (Ga, NFD) = Ga_Decmp, "NFD decomposes a Hangul syllable");
    Assert (Normalize (Ga_Decmp, NFC) = Ga, "NFC composes Hangul jamo");
+
+   --  Text that is not UTF-8 (a stray continuation byte, a cut-short
+   --  sequence, an encoded surrogate) comes back as it was.
+   Check_Unchanged (Ch (16#85#) & E_Comb);
+   Check_Unchanged (E_Acute (E_Acute'First .. E_Acute'First) & "x");
+   Check_Unchanged (Ch (16#ED#) & Ch (16#A0#) & Ch (16#80#));
 
    Assert (Is_Normalized (E_Comb, NFD), "Is_Normalized reports NFD");
    Assert (not Is_Normalized (E_Comb, NFC), "e+acute is not NFC");

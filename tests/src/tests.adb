@@ -12,7 +12,6 @@ with I18N.Platform_Tests.Suite;
 procedure Tests is
    use type AUnit.Status;
 
-
    function Runner is
      new AUnit.Run.Test_Runner_With_Status (I18N.Platform_Tests.Suite.Suite);
 
