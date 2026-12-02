@@ -1,4 +1,5 @@
 with Ada.Command_Line;
+with Ada.Directories;
 with Ada.Text_IO;
 
 with GNAT.OS_Lib;
@@ -18,14 +19,6 @@ procedure Check_I18N is
    use Ada.Text_IO;
    use GNAT.OS_Lib;
 
-   Gnatprove_Check_Args : constant Argument_List :=
-     [1 => new String'("exec"),
-      2 => new String'("--"),
-      3 => new String'("gnatprove"),
-      4 => new String'("-P"),
-      5 => new String'("i18n.gpr"),
-      6 => new String'("--level=0"),
-      7 => new String'("--mode=check")];
    Alr_Build_Args : constant Argument_List :=
      [1 => new String'("build")];
    Exec_Tests_Args : constant Argument_List :=
@@ -152,11 +145,30 @@ procedure Check_I18N is
             Check_CLDR_Args);
       end if;
 
+      --  GNATprove speed. -j0 uses every core (gnatprove defaults to one).
+      --  Z3 goes first: it settles the nonlinear-arithmetic checks CVC5 can
+      --  spend thousands of steps on, and CVC5 still follows for the rest;
+      --  Alt-Ergo stays last, where its fast failures cost nothing.
+      --  --memcached-server=file:<dir> (no server involved) keeps every proved
+      --  result in obj/gnatprove-cache and reuses it on later runs, so after an
+      --  edit only the touched checks are proved again; CI saves and restores
+      --  that folder between runs. The path must be absolute and must exist.
+      Ada.Directories.Create_Path (Root & "/obj/gnatprove-cache");
       Run_Check
         ("run i18n GNATprove release check",
          Root,
          Alr_Path,
-         Gnatprove_Check_Args);
+         [1  => new String'("exec"),
+          2  => new String'("--"),
+          3  => new String'("gnatprove"),
+          4  => new String'("-P"),
+          5  => new String'("i18n.gpr"),
+          6  => new String'("--level=0"),
+          7  => new String'("--mode=check"),
+          8  => new String'("-j0"),
+          9  => new String'("--prover=z3,cvc5,altergo"),
+          10 => new String'("--memcached-server=file:" & Root
+                            & "/obj/gnatprove-cache")]);
       Run_Check ("generate i18n GNATdoc", Root, Alr_Path, Gnatdoc_Args);
    end Run_Release_Builds;
 
